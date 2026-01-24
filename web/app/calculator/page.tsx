@@ -5,7 +5,12 @@ import './calculator.css';
 
 export default function CalculatorPage() {
   useEffect(() => {
-    // Import and execute the calculator script after component mounts
+    // Prevent duplicate script loading
+    const existingScript = document.querySelector('script[src="/calculator/calculator.js"]');
+    if (existingScript) {
+      return;
+    }
+
     const script = document.createElement('script');
     script.src = '/calculator/calculator.js';
     script.async = true;
@@ -13,7 +18,12 @@ export default function CalculatorPage() {
 
     return () => {
       // Cleanup script on unmount
-      document.body.removeChild(script);
+      const scriptToRemove = document.querySelector('script[src="/calculator/calculator.js"]');
+      if (scriptToRemove) {
+        document.body.removeChild(scriptToRemove);
+      }
+      // Reset the loaded flag so the script can be reloaded on next mount
+      (window as any).__CALCULATOR_LOADED__ = false;
     };
   }, []);
 

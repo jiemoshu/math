@@ -8,6 +8,12 @@
  * 5. 异常值过滤逻辑优化
  */
 
+// Prevent duplicate initialization
+if (window.__CALCULATOR_LOADED__) {
+    console.log('Calculator already loaded, skipping...');
+} else {
+window.__CALCULATOR_LOADED__ = true;
+
 // 全局常量
 const COLOR_PALETTE = [
     '#667eea', '#764ba2', '#f093fb', '#f5576c',
@@ -1484,3 +1490,5 @@ window.renderGraph = renderGraph;
 
 // 启动应用
 document.addEventListener('DOMContentLoaded', initCalculator);
+
+} // End of duplicate load guard
