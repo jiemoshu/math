@@ -223,14 +223,14 @@ export class CalculatorEngine {
    * 计算最大公约数 gcd
    */
   static gcd(...args: number[]): number {
-    return math.gcd(...args) as number;
+    return (math.gcd as (...values: number[]) => number)(...args);
   }
 
   /**
    * 计算最小公倍数 lcm
    */
   static lcm(...args: number[]): number {
-    return math.lcm(...args) as number;
+    return (math.lcm as (...values: number[]) => number)(...args);
   }
 
   /**

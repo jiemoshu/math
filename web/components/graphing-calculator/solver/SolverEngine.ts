@@ -18,7 +18,6 @@ export interface ComplexRoot {
 }
 
 // Dynamically import nerdamer to avoid SSR issues
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 let nerdamer: any = null;
 
 async function loadNerdamer() {
