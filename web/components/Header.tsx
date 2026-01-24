@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { getCurrentUser, CurrentUser } from '@/lib/api'
 
 export default function Header() {
@@ -66,12 +67,12 @@ export default function Header() {
             </Link>
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
               {user.avatar ? (
-                <img
+                <Image
                   src={user.avatar}
                   alt={user.name}
+                  width={32}
+                  height={32}
                   style={{
-                    width: '32px',
-                    height: '32px',
                     borderRadius: '50%',
                     objectFit: 'cover',
                   }}

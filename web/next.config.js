@@ -20,6 +20,14 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_GIT_COMMIT_HASH: getGitCommitHash(),
   },
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
+  },
 }
 
 module.exports = nextConfig
